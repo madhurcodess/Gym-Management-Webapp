@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTracker Pro - Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ FitTracker Pro</h1>
+            <p>Digital Gym Management System</p>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <div class="login-card">
+                <h3>👨‍💼 Admin Login</h3>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn">Login as Admin</button>
+                </form>
+            </div>
+
+            <div class="login-card">
+                <h3>👤 Member Login</h3>
+                <form id="memberLoginForm">
+                    <div class="form-group">
+                        <label>Member ID</label>
+                        <input type="text" id="memberUsername" placeholder="Enter member ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="memberPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn">Login as Member</button>
+                </form>
+            </div>
+
+            <div class="login-card">
+                <h3>🔍 User Search</h3>
+                <form id="userLoginForm">
+                    <div class="form-group">
+                        <label>Search Access</label>
+                        <input type="text" id="userUsername" placeholder="Enter access code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="userPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn">Access Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMembers">156</div>
+                    <div>Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeMembers">142</div>
+                    <div>Active Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="monthlyRevenue">₹1,24,500</div>
+                    <div>Monthly Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingPayments">14</div>
+                    <div>Pending Payments</div>
+                </div>
+            </div>
+
+            <div class="dashboard-nav">
+                <button class="nav-btn active" onclick="showSection('members')">Members</button>
+                <button class="nav-btn" onclick="showSection('billing')">Billing</button>
+                <button class="nav-btn" onclick="showSection('packages')">Packages</button>
+                <button class="nav-btn" onclick="showSection('notifications')">Notifications</button>
+                <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+                <button class="nav-btn" onclick="showSection('supplements')">Supplements</button>
+                <button class="nav-btn" onclick="showSection('diet')">Diet Plans</button>
+            </div>
+
+            <!-- Members Section -->
+            <div id="members" class="section active">
+                <div class="card">
+                    <h3>Member Management</h3>
+                    <button class="btn" onclick="openModal('addMemberModal')" style="width: auto; margin-bottom: 20px;">Add New Member</button>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                                <th>Next Payment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTable">
+                            <tr>
+                                <td>GYM001</td>
+                                <td>Rahul Sharma</td>
+                                <td>Premium Annual</td>
+                                <td><span style="color: #4caf50;">Active</span></td>
+                                <td>15 Sep 2025</td>
+                                <td>
+                                    <button onclick="editMember('GYM001')" style="background: #2196f3; color: white; border: none; padding: 5px 10px; border-radius: 4px; margin-right: 5px;">Edit</button>
+                                    <button onclick="deleteMember('GYM001')" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px;">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>GYM002</td>
+                                <td>Priya Patel</td>
+                                <td>Basic Monthly</td>
+                                <td><span style="color: #ff9800;">Pending</span></td>
+                                <td>20 Aug 2025</td>
+                                <td>
+                                    <button onclick="editMember('GYM002')" style="background: #2196f3; color: white; border: none; padding: 5px 10px; border-radius: 4px; margin-right: 5px;">Edit</button>
+                                    <button onclick="deleteMember('GYM002')" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px;">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing" class="section">
+                <div class="card">
+                    <h3>Billing Management</h3>
+                    <button class="btn" onclick="openModal('createBillModal')" style="width: auto; margin-bottom: 20px;">Create New Bill</button>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Bill ID</th>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BILL001</td>
+                                <td>Rahul Sharma</td>
+                                <td>₹2,500</td>
+                                <td>12 Aug 2025</td>
+                                <td><span style="color: #4caf50;">Paid</span></td>
+                                <td>
+                                    <button onclick="viewBill('BILL001')" style="background: #4caf50; color: white; border: none; padding: 5px 10px; border-radius: 4px;">View Receipt</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Other sections would go here... -->
+            <div id="packages" class="section">
+                <div class="card">
+                    <h3>Fee Packages</h3>
+                    <p>Manage gym membership packages and pricing.</p>
+                </div>
+            </div>
+
+            <div id="notifications" class="section">
+                <div class="card">
+                    <h3>Notifications</h3>
+                    <p>Send notifications to members about payments, gym schedules, and announcements.</p>
+                </div>
+            </div>
+
+            <div id="reports" class="section">
+                <div class="card">
+                    <h3>Reports</h3>
+                    <p>Generate and export various reports including revenue, member activity, and payment history.</p>
+                </div>
+            </div>
+
+            <div id="supplements" class="section">
+                <div class="card">
+                    <h3>Supplement Store</h3>
+                    <p>Manage supplement inventory and sales.</p>
+                </div>
+            </div>
+
+            <div id="diet" class="section">
+                <div class="card">
+                    <h3>Diet Plans</h3>
+                    <p>Create and assign personalized diet plans for members.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Dashboard -->
+        <div id="memberDashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Member Dashboard</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="notification">
+                <strong>Payment Reminder:</strong> Your next payment of ₹2,500 is due on 15 Sep 2025.
+            </div>
+
+            <div class="card">
+                <h3>My Receipts</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Receipt ID</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Package</th>
+                            <th>Status</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>REC001</td>
+                            <td>12 Aug 2025</td>
+                            <td>₹2,500</td>
+                            <td>Premium Annual</td>
+                            <td><span style="color: #4caf50;">Paid</span></td>
+                            <td><button onclick="downloadReceipt('REC001')" style="background: #4caf50; color: white; border: none; padding: 5px 10px; border-radius: 4px;">Download</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Notifications</h3>
+                <div class="notification warning">
+                    <strong>Gym Closure:</strong> The gym will be closed on 15 August for maintenance.
+                </div>
+                <div class="notification">
+                    <strong>New Classes:</strong> Yoga classes now available every Tuesday and Thursday at 7 AM.
+                </div>
+            </div>
+        </div>
+
+        <!-- User Search Dashboard -->
+        <div id="userDashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Search Records</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="card">
+                <h3>Search Members</h3>
+                <div class="form-group">
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, or phone number..." style="width: 100%; padding: 12px;">
+                </div>
+                <button class="btn" onclick="searchRecords()" style="width: auto;">Search</button>
+                
+                <div id="searchResults" style="margin-top: 20px;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="searchResultsTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #999;">Enter search terms to view results</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('addMemberModal')">&times;</span>
+            <h3>Add New Member</h3>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="memberPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Package</label>
+                    <select id="memberPackage" required style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        <option value="">Select Package</option>
+                        <option value="basic-monthly">Basic Monthly - ₹1,500</option>
+                        <option value="premium-monthly">Premium Monthly - ₹2,500</option>
+                        <option value="premium-annual">Premium Annual - ₹25,000</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="createBillModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('createBillModal')">&times;</span>
+            <h3>Create New Bill</h3>
+            <form id="createBillForm">
+                <div class="form-group">
+                    <label>Member ID</label>
+                    <input type="text" id="billMemberID" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="billAmount" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="billDescription" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Create Bill</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
